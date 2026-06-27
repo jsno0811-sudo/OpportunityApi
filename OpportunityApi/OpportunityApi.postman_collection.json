@@ -1,0 +1,91 @@
+{
+  "info": {
+    "name": "Opportunity API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:7001/api/auth/login",
+          "host": [
+            "https://localhost:7001"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Opportunities",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "https://localhost:7001/api/opportunities?pageNumber=1&pageSize=10",
+          "host": [
+            "https://localhost:7001"
+          ],
+          "path": [
+            "api",
+            "opportunities"
+          ],
+          "query": [
+            {
+              "key": "pageNumber",
+              "value": "1"
+            },
+            {
+              "key": "pageSize",
+              "value": "10"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Opportunity",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Climate Innovation Grant\",\n  \"description\": \"Funding opportunity for green tech startups.\",\n  \"type\": \"Grant\",\n  \"country\": \"Kenya\",\n  \"deadline\": \"2026-12-31T00:00:00Z\",\n  \"isFullyFunded\": false\n}"
+        },
+        "url": {
+          "raw": "https://localhost:7001/api/opportunities",
+          "host": [
+            "https://localhost:7001"
+          ],
+          "path": [
+            "api",
+            "opportunities"
+          ]
+        }
+      }
+    }
+  ]
+}
